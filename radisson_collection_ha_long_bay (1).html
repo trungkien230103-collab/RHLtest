@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radisson Collection Ha Long Bay - Bộ sưu tập Di sản Định danh hữu hạn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Ogg (approximation with Playfair Display) & SVN-Gilroy (approximation with Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#26190d',
+                        secondary: '#60371c',
+                        accent: '#ba7300',
+                        light: '#fff7f0',
+                        light_accent: '#fff0be',
+                        gradient_start: '#f28b63',
+                        gradient_end: '#ffad3e',
+                    },
+                    fontFamily: {
+                        // Using Playfair Display as an approximation for Ogg
+                        serif: ['"Playfair Display"', 'serif'],
+                        // Using Inter as an approximation for SVN-Gilroy
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-custom': 'linear-gradient(to right, #f28b63, #ffad3e)',
+                        'dark-gradient': 'linear-gradient(to bottom, #26190d, #1a1109)',
+                        'light-gradient': 'linear-gradient(to bottom, #fff7f0, #ffffff)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for animations and specific effects */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #26190d;
+            background-color: #fff7f0;
+            overflow-x: hidden;
+        }
+        
+        .font-ogg {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-ogg-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #ba7300, #ffad3e);
+        }
+
+        .hero-pattern {
+            background-color: #26190d;
+            background-image: radial-gradient(#60371c 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav styles */
+        .glass-nav {
+            background: rgba(38, 25, 13, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(186, 115, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-white font-ogg text-xl tracking-widest leading-tight">
+                        RADISSON<br>
+                        <span class="text-accent text-sm">COLLECTION</span><br>
+                        <span class="text-xs tracking-[0.2em]">HA LONG BAY</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#tong-quan" class="text-gray-300 hover:text-accent transition duration-300 text-sm uppercase tracking-wide">Tổng Quan</a>
+                    <a href="#tinh-hoa" class="text-gray-300 hover:text-accent transition duration-300 text-sm uppercase tracking-wide">Tinh Hoa</a>
+                    <a href="#bo-suu-tap" class="text-gray-300 hover:text-accent transition duration-300 text-sm uppercase tracking-wide">Bộ Sưu Tập</a>
+                    <a href="#lien-he" class="bg-gradient-custom text-white px-6 py-2 rounded-full hover:shadow-lg hover:shadow-orange-500/30 transition duration-300 font-medium">Nhận Báo Giá</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-accent focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-t border-secondary">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#tong-quan" class="block px-3 py-2 text-white hover:text-accent uppercase text-sm">Tổng Quan</a>
+                <a href="#tinh-hoa" class="block px-3 py-2 text-white hover:text-accent uppercase text-sm">Tinh Hoa</a>
+                <a href="#bo-suu-tap" class="block px-3 py-2 text-white hover:text-accent uppercase text-sm">Bộ Sưu Tập</a>
+                <a href="#lien-he" class="block px-3 py-2 text-accent font-bold uppercase text-sm">Nhận Báo Giá</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden hero-pattern">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 bg-black/50 z-0"></div>
+        
+        <!-- Animated Background Elements (Abstract representation of Halong Bay/Nến) -->
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-accent/20 rounded-full blur-3xl mix-blend-screen animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient_end/10 rounded-full blur-3xl mix-blend-screen" style="animation: pulse 4s infinite reverse;"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
+            <h2 class="text-accent text-sm md:text-base tracking-[0.3em] uppercase mb-4 font-sans fade-in-up">Một sản phẩm cao cấp kiến tạo bởi</h2>
+            
+            <div class="flex items-center justify-center space-x-6 mb-8 fade-in-up" style="transition-delay: 100ms;">
+                <span class="text-white font-ogg text-xl">KIM LONG GROUP</span>
+                <span class="w-1 h-8 bg-accent"></span>
+                <span class="text-white font-ogg text-xl">RADISSON</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-ogg text-white leading-tight mb-6 fade-in-up" style="transition-delay: 200ms;">
+                <span class="block text-gradient">RADISSON</span>
+                COLLECTION<br>
+                <span class="text-3xl md:text-5xl">HA LONG BAY</span>
+            </h1>
+            
+            <p class="font-ogg-italic text-2xl md:text-3xl text-light_accent mb-12 fade-in-up" style="transition-delay: 300ms;">
+                Bộ sưu tập Di sản Định danh hữu hạn
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 fade-in-up" style="transition-delay: 400ms;">
+                <a href="#tong-quan" class="px-8 py-4 bg-transparent border border-accent text-accent hover:bg-accent hover:text-white rounded-full transition duration-300 font-sans tracking-wider uppercase text-sm">Khám phá ngay</a>
+                <a href="tel:0766232323" class="px-8 py-4 bg-gradient-custom text-white rounded-full hover:shadow-lg hover:shadow-orange-500/40 transition duration-300 font-sans tracking-wider uppercase text-sm flex items-center justify-center gap-2">
+                    <i class="fas fa-phone-alt"></i> 0766.23.23.23
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+            <a href="#tong-quan" class="text-white/50 hover:text-accent transition">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section: Sự chọn lọc Tinh tuyển -->
+    <section id="tong-quan" class="py-24 bg-primary text-white relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-secondary/10 skew-x-12 transform origin-top-right"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <p class="text-accent tracking-[0.2em] uppercase text-sm mb-4">Sự chọn lọc Tinh tuyển</p>
+                    <h2 class="font-ogg text-4xl md:text-5xl leading-tight mb-8">
+                        Radisson Collection,<br>
+                        <span class="text-light_accent font-ogg-italic">Ha Long Bay</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-300 font-light leading-relaxed">
+                        <p class="text-lg">
+                            Bộ sưu tập 272 tác phẩm nghệ thuật mang đẳng cấp 6 sao Quốc tế. Lần đầu tiên xuất hiện tại Đông Nam Á bởi tập đoàn Radisson Hotel Group.
+                        </p>
+                        <p class="text-xl font-ogg-italic text-light_accent border-l-2 border-accent pl-4 my-8">
+                            "Cuộc dạo chơi trên con đường giữa đại dương. Lắng nghe nhịp thở của thiên nhiên bản nguyên..."
+                        </p>
+                        <p>
+                            Radisson Collection Ha Long Bay hiện lên một bản giao hưởng đầy mê hoặc, nơi mọi chuẩn mực sống đỉnh cao được tôn vinh giữa lòng kỳ quan thế giới.
+                        </p>
+                    </div>
+                </div>
+                <div class="relative fade-in-up" style="transition-delay: 200ms;">
+                    <!-- Placeholder for the main architectural image -->
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-secondary/30 relative group">
+                        <img src="https://placehold.co/800x1000/26190d/ba7300?text=Radisson+Collection+Exterior" alt="Radisson Collection Ha Long Bay Exterior" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-8 left-8 right-8">
+                            <p class="font-ogg-italic text-2xl text-white">272 Di sản</p>
+                            <p class="text-accent uppercase tracking-widest text-sm mt-1">Định danh giới hạn</p>
+                        </div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-gradient-custom rounded-full mix-blend-multiply filter blur-2xl opacity-50"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Tôn chỉ thiết kế & Mã Gen -->
+    <section id="tinh-hoa" class="py-24 bg-light_gradient relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20 fade-in-up">
+                <h3 class="font-ogg-italic text-3xl md:text-4xl text-secondary mb-4">Khám phá</h3>
+                <h2 class="font-ogg text-4xl md:text-5xl text-primary leading-tight mb-6">
+                    BỘ MÃ GEN <span class="text-accent">"ĐỊNH DANH"</span><br>
+                    RADISSON COLLECTION
+                </h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
+                <p class="text-lg text-gray-700 font-light">
+                    Vượt trên mọi chuẩn mực thông thường, bộ sưu tập 272 di sản nghệ thuật sở hữu trọn vẹn tinh túy của đất trời và những chất liệu quý hiếm. Một thế giới riêng tư, được đo ni đóng giày cho những tâm hồn tinh hoa biết trân trọng giá trị nguyên bản.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl shadow-secondary/5 border border-light_accent hover:-translate-y-2 transition duration-300 fade-in-up">
+                    <div class="w-16 h-16 rounded-full bg-light_accent flex items-center justify-center text-accent text-2xl mb-6">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4 class="font-ogg text-2xl text-primary mb-4">Sự Tĩnh Lặng Tôn Vinh</h4>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed mb-4">
+                        "Như một thứ trang sức quý giá nhất."
+                    </p>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed">
+                        Mỗi không gian tại đây được điêu khắc như bức tranh vô thực, nơi ánh sáng, nắng và gió đan cài thành nhịp sống thuần khiết. 
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl shadow-secondary/5 border border-light_accent hover:-translate-y-2 transition duration-300 fade-in-up" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 rounded-full bg-light_accent flex items-center justify-center text-accent text-2xl mb-6">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h4 class="font-ogg text-2xl text-primary mb-4">Đo Ni Đóng Giày</h4>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed mb-4">
+                        Dành cho cộng đồng tinh anh.
+                    </p>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed">
+                        Những chủ nhân khắt khe trong sự riêng tư và cầu toàn trong từng trải nghiệm. Không ồn ào, không vội vã, nhịp sống tuân theo hệ giá trị độc bản.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl shadow-secondary/5 border border-light_accent hover:-translate-y-2 transition duration-300 fade-in-up" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 rounded-full bg-light_accent flex items-center justify-center text-accent text-2xl mb-6">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h4 class="font-ogg text-2xl text-primary mb-4">Vận Hành Quốc Tế</h4>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed mb-4">
+                        Tiêu chuẩn 6 sao từ Radisson.
+                    </p>
+                    <p class="text-gray-600 font-light text-sm leading-relaxed">
+                        Nơi sự hoàn hảo không chỉ là tiêu chuẩn, mà là một đặc quyền tự thân, được thiết lập bởi đơn vị vận hành quốc tế danh tiếng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Bộ sưu tập (Images) -->
+    <section id="bo-suu-tap" class="py-24 bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-ogg text-4xl md:text-5xl text-white mb-4">Deluxe Collection</h2>
+                <p class="text-accent uppercase tracking-[0.2em] text-sm">67 Căn Hộ Đẳng Cấp</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Large Image (Balcony View) -->
+                <div class="lg:col-span-8 rounded-2xl overflow-hidden group relative fade-in-up">
+                    <img src="https://placehold.co/1200x800/60371c/fff0be?text=Balcony+View+Ha+Long+Bay" alt="Balcony View" class="w-full h-[500px] object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="font-ogg-italic text-3xl mb-2">Một tầm nhìn thu trọn</h3>
+                        <p class="font-ogg text-2xl text-accent">Sắc trời Di sản</p>
+                    </div>
+                </div>
+
+                <!-- Smaller Images -->
+                <div class="lg:col-span-4 flex flex-col gap-8">
+                    <!-- Bedroom -->
+                    <div class="rounded-2xl overflow-hidden group relative flex-1 fade-in-up" style="transition-delay: 100ms;">
+                        <img src="https://placehold.co/600x400/26190d/f28b63?text=Bedroom+Interior" alt="Bedroom Interior" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 min-h-[230px]">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition duration-300"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                            <p class="font-ogg-italic text-xl text-light_accent">Từ sự chọn lọc tinh tuyển</p>
+                            <p class="font-ogg text-lg">Trong từng chi tiết</p>
+                        </div>
+                    </div>
+                    <!-- Bathroom/Details -->
+                    <div class="rounded-2xl overflow-hidden group relative flex-1 fade-in-up" style="transition-delay: 200ms;">
+                        <img src="https://placehold.co/600x400/ba7300/fff7f0?text=Bathroom+Details" alt="Bathroom Details" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 min-h-[230px]">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition duration-300"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                            <p class="font-ogg-italic text-xl text-light_accent">Từ tâm nhìn độc bản</p>
+                            <p class="font-ogg text-lg">Được dành giới hạn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Thông tin đầu tư / Cam kết -->
+    <section class="py-20 bg-[#fff0be] relative overflow-hidden">
+        <!-- Decorative Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ba7300 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 relative z-10">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border-2 border-accent/20 flex flex-col md:flex-row items-center justify-between gap-10 fade-in-up">
+                <div class="text-center md:text-left flex-1">
+                    <h2 class="font-ogg text-3xl md:text-4xl text-primary mb-4">Cơ Hội Sở Hữu Di Sản</h2>
+                    <p class="text-gray-600 mb-6 font-light">Chính sách ưu đãi đặc quyền dành cho những chủ nhân đầu tiên của Radisson Collection Ha Long Bay.</p>
+                    <ul class="space-y-3 mb-8 text-secondary">
+                        <li class="flex items-center gap-3 justify-center md:justify-start">
+                            <i class="fas fa-check text-accent"></i> <span>Quản lý bởi Radisson Hotel Group</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-center md:justify-start">
+                            <i class="fas fa-check text-accent"></i> <span>Tầm nhìn Panorama Vịnh Hạ Long</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-center md:justify-start">
+                            <i class="fas fa-check text-accent"></i> <span>Nội thất tiêu chuẩn 6 sao quốc tế</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-primary text-white p-8 rounded-2xl text-center shadow-xl w-full md:w-auto relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-custom opacity-0 group-hover:opacity-100 transition duration-500 z-0"></div>
+                    <div class="relative z-10">
+                        <p class="text-sm uppercase tracking-widest text-light_accent mb-2">Cam kết lợi nhuận</p>
+                        <div class="font-ogg text-6xl text-gradient group-hover:text-white transition duration-300 mb-2">24%</div>
+                        <p class="text-lg font-light mb-6 border-b border-white/20 pb-4">Trong 3 năm đầu</p>
+                        <a href="tel:0766232323" class="inline-block bg-white text-primary font-bold py-3 px-8 rounded-full hover:bg-accent hover:text-white transition duration-300">
+                            Liên Hệ Ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="lien-he" class="bg-primary text-gray-400 py-16 border-t border-secondary/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="#" class="text-white font-ogg text-xl tracking-widest leading-tight block mb-6">
+                        RADISSON<br>
+                        <span class="text-accent text-sm">COLLECTION</span><br>
+                        <span class="text-xs tracking-[0.2em]">HA LONG BAY</span>
+                    </a>
+                    <p class="text-sm font-light leading-relaxed mb-6">
+                        Bộ sưu tập Di sản Định danh hữu hạn. Một tuyệt tác kiến trúc bên bờ di sản thiên nhiên thế giới.
+                    </p>
+                </div>
+
+                <!-- Developer & Dist -->
+                <div class="col-span-1">
+                    <h4 class="text-white font-ogg text-lg mb-6 border-b border-secondary/50 pb-2">Đơn Vị Triển Khai</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-xs text-accent uppercase tracking-wider mb-1">Chủ Đầu Tư</p>
+                            <p class="text-white font-ogg">KIM LONG GROUP</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-accent uppercase tracking-wider mb-1">Phát Triển & Phân Phối</p>
+                            <p class="text-white font-ogg">AN VIET PROPERTY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-span-1">
+                    <h4 class="text-white font-ogg text-lg mb-6 border-b border-secondary/50 pb-2">Liên Hệ</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-accent mt-1"></i>
+                            <span>Đường bao biển Hạ Long - Cẩm Phả, Tỉnh Quảng Ninh</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-accent"></i>
+                            <a href="tel:0766232323" class="text-white hover:text-accent transition text-lg">0766.23.23.23</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-accent"></i>
+                            <a href="mailto:info@anvietproperty.com" class="hover:text-white transition">info@anvietproperty.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Form -->
+                <div class="col-span-1">
+                    <h4 class="text-white font-ogg text-lg mb-6 border-b border-secondary/50 pb-2">Nhận Thông Tin</h4>
+                    <form class="space-y-3" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã quan tâm. Chúng tôi sẽ liên hệ lại sớm nhất!');">
+                        <input type="text" placeholder="Họ và tên" class="w-full bg-secondary/20 border border-secondary/50 rounded px-4 py-2 text-white text-sm focus:outline-none focus:border-accent transition">
+                        <input type="tel" placeholder="Số điện thoại" class="w-full bg-secondary/20 border border-secondary/50 rounded px-4 py-2 text-white text-sm focus:outline-none focus:border-accent transition">
+                        <button type="submit" class="w-full bg-gradient-custom text-white font-medium py-2 rounded hover:shadow-lg hover:shadow-orange-500/20 transition duration-300">
+                            Đăng Ký Tư Vấn
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-secondary/30 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light">
+                <p>&copy; 2026 Radisson Collection Ha Long Bay. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-youtube text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Contact Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="tel:0766232323" class="w-14 h-14 bg-gradient-custom text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/30 hover:scale-110 transition duration-300 animate-pulse group relative">
+            <i class="fas fa-phone-alt text-2xl"></i>
+            <span class="absolute right-16 bg-white text-primary text-sm font-bold py-2 px-4 rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                0766.23.23.23
+            </span>
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar background change on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(38, 25, 13, 0.98)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(38, 25, 13, 0.9)';
+            }
+        });
+
+        // Intersection Observer for scroll animations (fade-in-up)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: stop observing once animated
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
